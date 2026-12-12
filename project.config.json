@@ -1,0 +1,21 @@
+{
+  "description": "bot-avatar：面向大模型机器人的微信小程序表情控制组件，聚合 Open Bot Avatar 与 bloub 两套 MIT 引擎",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "setting": {
+    "urlCheck": false,
+    "es6": false,
+    "postcss": false,
+    "minified": false,
+    "newFeature": false,
+    "bigPackageSizeSupport": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.5.0",
+  "appid": "touristappid",
+  "projectname": "bot-avatar",
+  "simulatorType": "wechat",
+  "condition": {}
+}

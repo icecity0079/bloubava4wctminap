@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "bot-avatar": "/components/bot-avatar/index"
+  },
+  "navigationBarTitleText": "bot-avatar 表情控制组件"
+}

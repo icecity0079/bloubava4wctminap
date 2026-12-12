@@ -1,0 +1,83 @@
+<view class="page">
+
+  <view class="header">
+    <view class="title">bot-avatar</view>
+    <view class="subtitle">面向大模型机器人的统一表情控制组件 · 双引擎</view>
+  </view>
+
+  <button class="primary" bindtap="simulateAgent">模拟大模型响应（思考 → 执行 → 完成）</button>
+
+  <view class="grid">
+    <view class="card">
+      <view class="card-head">
+        <text class="card-title">Open Bot Avatar</text>
+        <text class="tag">oba</text>
+      </view>
+      <view class="stage">
+        <bot-avatar
+          id="obaAvatar"
+          engine="oba"
+          definition="mug"
+          state="idle"
+          size="{{132}}"
+          color="#ff6a1a"
+          follow="{{true}}"
+          bindstatechange="onStateChange"
+          bindready="onReadyEvent"
+          binderror="onError"
+        />
+      </view>
+      <view class="hint">手指在头像上移动，眼睛会跟随</view>
+      <button class="mini" bindtap="onObaDef">切换头像定义</button>
+    </view>
+
+    <view class="card">
+      <view class="card-head">
+        <text class="card-title">bloub</text>
+        <text class="tag">bloub</text>
+      </view>
+      <view class="stage">
+        <bot-avatar
+          id="bloubAvatar"
+          engine="bloub"
+          state="idle"
+          shape="circle"
+          expression="neutral"
+          size="{{132}}"
+          ink="#0a0a0c"
+          paper="#ffffff"
+          follow="{{false}}"
+          bindstatechange="onStateChange"
+          bindready="onReadyEvent"
+          binderror="onError"
+        />
+      </view>
+      <view class="hint">14+ 状态形变 · 环线前后分层</view>
+      <view class="row">
+        <button class="mini" bindtap="onShape">切换形状</button>
+        <button class="mini" bindtap="onExpression">切换表情</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">统一状态控制（两套引擎共用）</view>
+  <view class="state-grid">
+    <view
+      wx:for="{{states}}"
+      wx:key="id"
+      class="state-chip"
+      data-state="{{item.id}}"
+      bindtap="onGlobalState"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="section-title">事件日志</view>
+  <view class="log">
+    <view wx:for="{{logs}}" wx:key="*this" class="log-line">· {{item}}</view>
+  </view>
+
+  <view class="footer">
+    引擎来源：Open Bot Avatar (MIT) · bloub (MIT) · 详见 THIRD_PARTY_NOTICES.md
+  </view>
+
+</view>
