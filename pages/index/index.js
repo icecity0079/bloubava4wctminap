@@ -28,7 +28,7 @@ Page({
   },
 
   onLoad: function () {
-    this._push('组件已加载：oba + bloub + cyber 三引擎');
+    this._push('组件已加载：两套引擎 + 三款头像（oba / bloub / cyber）');
   },
 
   _push: function (text) {
@@ -55,14 +55,14 @@ Page({
     this._push('bloub → ' + s);
   },
 
-  /** 统一状态按钮：三个引擎同时切换，验证 API 一致性 */
+  /** 统一状态按钮：三款头像同时切换，验证 API 一致性 */
   onGlobalState: function (e) {
     var s = e.currentTarget.dataset.state;
     this._component('obaAvatar').setState(s);
     this._component('bloubAvatar').setState(s);
     this._component('cyberAvatar').setState(s);
     this.setData({ obaState: s, bloubState: s });
-    this._push('三引擎同步 → ' + s);
+    this._push('三款头像同步 → ' + s);
   },
 
   /** 赛博眼：在几种眼神状态间轮换 */
@@ -108,7 +108,7 @@ Page({
     this._component('obaAvatar').playSequence(steps);
     this._component('bloubAvatar').playSequence(steps);
     this._component('cyberAvatar').playSequence(steps);
-    this._push('三引擎模拟大模型响应：thinking → working → done');
+    this._push('三款头像模拟大模型响应：thinking → working → done');
   },
 
   onStateChange: function (e) {

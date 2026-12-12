@@ -1,6 +1,6 @@
 # bot-avatar（微信小程序表情控制组件）
 
-面向大模型机器人的微信小程序表情组件。把两套开源头像引擎封装进**同一个自定义组件**，对外只暴露一套状态 API：业务侧调用 `setState('thinking')`，不必关心底层跑的是哪套引擎。
+面向大模型机器人的微信小程序头像组件。把两套开源头像引擎封装进**同一个自定义组件**，对外只暴露一套状态 API：业务侧调用 `setState('thinking')`，不必关心底层跑的是哪套引擎。oba 家族内含三款头像（mug/cat/... 与反色赛博眼 cyber）。
 
 > **项目来源引用**
 > 本项目的两套引擎分别移植自以下 MIT 开源项目，所有原始算法、几何数据与头像定义均归原作者所有：
@@ -25,7 +25,7 @@
 
 1. 用微信开发者工具「导入项目」，选择本仓库根目录。
 2. 把 `project.config.json` 里的 `appid` 改成你自己的小程序 AppID（当前为游客模式）。
-3. 编译预览，首页即为双引擎演示。
+3. 编译预览，首页即为三款头像演示（oba / bloub / 反色 cyber）。
 
 在页面 JSON 中注册组件：
 
@@ -46,8 +46,8 @@
 <!-- bloub 引擎 -->
 <bot-avatar id="bot2" engine="bloub" state="idle" shape="circle" size="{{96}}" />
 
-<!-- 赛博眼：整屏黑底，只有赛博青眼睛，自动眨动 -->
-<bot-avatar id="bot3" engine="cyber" size="{{168}}" eye-color="#00F0FF" bg="#05070A" />
+<!-- 赛博眼：oba 家族的反色头像 definition="cyber" -->
+<bot-avatar id="bot3" definition="cyber" size="{{168}}" eye-color="#00F0FF" bg="#05070A" />
 ```
 
 ---
@@ -58,10 +58,10 @@
 
 | 属性 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
-| `engine` | String | `oba` | `oba` / `bloub` / `cyber`（整屏黑底赛博眼） |
+| `engine` | String | `oba` | `oba` / `bloub`（`cyber` 为旧兼容别名） |
 | `state` | String | `idle` | 统一状态名，见下表 |
 | `mood` | String | `neutral` | `neutral` / `happy` |
-| `definition` | String/Object | `null` | oba：头像 id（如 `mug`/`cat`）或完整定义对象 |
+| `definition` | String/Object | `null` | oba：头像 id（如 `mug`/`cat`/`cyber`）或完整定义对象 |
 | `shape` | String | `circle` | bloub：`circle`/`pebble`/`hexagon`/`cloud`/`capsule` 等 |
 | `expression` | String | `neutral` | bloub：`happy`/`curious`/`surprised` 等 |
 | `color` | String | `#ff6a1a` | oba 身体颜色 |
@@ -125,32 +125,40 @@
 | `sleep` / `alert` / `notify` / `orbit` / `swirl` / `burst` / `comet` | 表现力扩展 | 降级到最接近语义 | 原生支持 |
 
 > oba 的六种核心状态恰好对应大模型生命周期；bloub 的 `orbit`/`burst` 等叙事状态适合做加载演出。
-> `cyber` 复用 oba 的眼部驱动（眨眼 / 笑眼 / 视线），状态映射与 oba 一致。
+> `cyber` 是 oba 家族的一个头像（`definition="cyber"`），复用 oba 的状态映射。
 
 ---
 
-## 赛博眼头像（cyber）
+## 赛博眼头像（definition="cyber"）
 
-`engine="cyber"` 是一个**反色全屏头像**：整个画布当作一张脸（默认近黑 `#05070A`），不画身体，只把眼睛放大到接近画布尺寸，用赛博青 `#00F0FF` 着色并发光。适合做大模型"正在思考/在线"的沉浸式状态灯、Loading、桌面宠物眼神。
+赛博眼是 **oba 家族里的一个新头像**（与 `mug`/`cat`/`rocket` 并列），不是独立引擎，也不是一组新表情。切换方式就是换 `definition`：
 
-**眼睛驱动完全复用 Open Bot Avatar**：睁眼胶囊、眨眼压扁、happy 笑眼弧、working 快速扫视、视线跟随都原样保留。`thinking`/`blocked` 状态上游原本会隐藏眼睛（让位给思考点/感叹号），cyber 模式下会用确定性眨眼兜底，保证眼睛始终在场且会眨。
+```xml
+<bot-avatar id="cyber" engine="oba" definition="cyber" state="idle" size="{{200}}" />
+```
+
+它是一张**反色头像**：正常头像是「亮身 + 黑眼」，赛博眼是「黑屏 + 亮眼」——整个画布作为黑底（默认 `#05070A`），不画身体轮廓，只把一对放大的眼睛用赛博青 `#00F0FF` 着色并发光。适合做大模型"正在思考/在线"的沉浸式状态灯、Loading、桌面宠物眼神。
+
+**眼睛驱动来自 Open Bot Avatar**（睁眼 / 眨眼压扁 / 视线都原样保留）；**眼睛的立体造型移植自 bloub 的球面眼模型**：两只眼位于虚拟球面两侧，经头朝向旋转后靠球缘的一只会自然压缩、倾斜，形成体积感。两套算法均为 MIT，详见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
+
+`thinking`/`blocked` 状态上游原本会隐藏眼睛（让位给思考点/感叹号），赛博眼头像会用确定性眨眼兜底，保证眼睛始终在场且会眨。
 
 ```xml
 <bot-avatar
   id="cyber"
-  engine="cyber"
-  definition="mug"
+  engine="oba"
+  definition="cyber"
   state="idle"
   size="{{200}}"
   eye-color="#00F0FF"
   bg="#05070A"
-  eye-scale="{{0.82}}"
+  eye-scale="{{0.78}}"
   glow="{{1}}"
   follow="{{true}}"
 />
 ```
 
-调参建议：`eye-scale` 控制眼睛占屏比例（默认 0.78，近全屏）；`spread` 控制两眼间距；`glow=0` 关闭辉光可省性能；想换配色改 `eye-color` / `bg` 即可。该渲染器为本项目的原创实现，不引入新的第三方来源。
+调参建议：`eye-scale` 控制眼睛大小（默认 0.78）；`spread` 控制两眼间距；`glow=0` 关闭辉光可省性能；换配色改 `eye-color` / `bg` 即可。旧写法 `engine="cyber"` 仍兼容，等价于 `engine="oba" definition="cyber"`。
 
 ---
 
@@ -204,7 +212,7 @@ onStop() {
 components/bot-avatar/
   index.js / wxml / wxss / json   # 小程序自定义组件
   api.js                          # 统一 API 与状态映射
-  defs/oba-defs.js                # 16 个官方头像定义
+  defs/oba-defs.js                # 16 个官方定义 + 新增 cyber（共 17 款）
   engines/
     oba.js                        # Open Bot Avatar 纯计算核心（tsc 编译打包）
     bloub.js                      # bloub 纯函数引擎（tsc 编译打包）
@@ -213,7 +221,7 @@ components/bot-avatar/
     canvas2d.js                   # 矩阵/渐变/圆角等工具
     oba.js                        # oba 帧绘制
     bloub.js                      # bloub 帧绘制（mask 的 clip 等效实现）
-    cyber.js                      # 赛博眼：黑底反色 + 放大眼睛 + 发光
+    cyber.js                      # 赛博眼：反色 + bloub 球面立体眼 + 辉光
 ```
 
 ## 已知限制
