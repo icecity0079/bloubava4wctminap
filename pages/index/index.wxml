@@ -58,6 +58,32 @@
         <button class="mini" bindtap="onExpression">切换表情</button>
       </view>
     </view>
+
+    <view class="card card-cyber">
+      <view class="card-head">
+        <text class="card-title">赛博眼</text>
+        <text class="tag">cyber</text>
+      </view>
+      <view class="stage stage-cyber">
+        <bot-avatar
+          id="cyberAvatar"
+          engine="cyber"
+          definition="mug"
+          state="idle"
+          size="{{168}}"
+          eye-color="#00F0FF"
+          bg="#05070A"
+          eye-scale="{{0.82}}"
+          glow="{{1}}"
+          follow="{{true}}"
+          bindstatechange="onStateChange"
+          bindready="onReadyEvent"
+          binderror="onError"
+        />
+      </view>
+      <view class="hint">整屏即头像 · 赛博青眼睛 · 自动眨动</view>
+      <button class="mini" bindtap="onCyberState">切换眼神状态</button>
+    </view>
   </view>
 
   <view class="section-title">统一状态控制（两套引擎共用）</view>

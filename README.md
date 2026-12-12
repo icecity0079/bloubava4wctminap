@@ -45,6 +45,9 @@
 
 <!-- bloub 引擎 -->
 <bot-avatar id="bot2" engine="bloub" state="idle" shape="circle" size="{{96}}" />
+
+<!-- 赛博眼：整屏黑底，只有赛博青眼睛，自动眨动 -->
+<bot-avatar id="bot3" engine="cyber" size="{{168}}" eye-color="#00F0FF" bg="#05070A" />
 ```
 
 ---
@@ -55,7 +58,7 @@
 
 | 属性 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
-| `engine` | String | `oba` | `oba` 或 `bloub` |
+| `engine` | String | `oba` | `oba` / `bloub` / `cyber`（整屏黑底赛博眼） |
 | `state` | String | `idle` | 统一状态名，见下表 |
 | `mood` | String | `neutral` | `neutral` / `happy` |
 | `definition` | String/Object | `null` | oba：头像 id（如 `mug`/`cat`）或完整定义对象 |
@@ -70,6 +73,12 @@
 | `reducedMotion` | Boolean | `false` | 降低动效 |
 | `depth` | Number | `6` | oba 体积深度 0–14 |
 | `fps` | Number | `30` | 帧率上限，列表建议 24 |
+| `eye-color` | String | `#00F0FF` | cyber：眼睛颜色（默认赛博青） |
+| `bg` | String | `#05070A` | cyber：整屏背景色（默认近黑） |
+| `eye-scale` | Number | `0.78` | cyber：两眼合计宽度占画布比例 |
+| `spread` | Number | `0.5` | cyber：两眼横向间距比例 |
+| `glow` | Number | `1` | cyber：辉光强度，0 关闭 |
+| `tilt` | Number | `0` | cyber：整体倾斜角（度） |
 
 ### 方法
 
@@ -116,6 +125,32 @@
 | `sleep` / `alert` / `notify` / `orbit` / `swirl` / `burst` / `comet` | 表现力扩展 | 降级到最接近语义 | 原生支持 |
 
 > oba 的六种核心状态恰好对应大模型生命周期；bloub 的 `orbit`/`burst` 等叙事状态适合做加载演出。
+> `cyber` 复用 oba 的眼部驱动（眨眼 / 笑眼 / 视线），状态映射与 oba 一致。
+
+---
+
+## 赛博眼头像（cyber）
+
+`engine="cyber"` 是一个**反色全屏头像**：整个画布当作一张脸（默认近黑 `#05070A`），不画身体，只把眼睛放大到接近画布尺寸，用赛博青 `#00F0FF` 着色并发光。适合做大模型"正在思考/在线"的沉浸式状态灯、Loading、桌面宠物眼神。
+
+**眼睛驱动完全复用 Open Bot Avatar**：睁眼胶囊、眨眼压扁、happy 笑眼弧、working 快速扫视、视线跟随都原样保留。`thinking`/`blocked` 状态上游原本会隐藏眼睛（让位给思考点/感叹号），cyber 模式下会用确定性眨眼兜底，保证眼睛始终在场且会眨。
+
+```xml
+<bot-avatar
+  id="cyber"
+  engine="cyber"
+  definition="mug"
+  state="idle"
+  size="{{200}}"
+  eye-color="#00F0FF"
+  bg="#05070A"
+  eye-scale="{{0.82}}"
+  glow="{{1}}"
+  follow="{{true}}"
+/>
+```
+
+调参建议：`eye-scale` 控制眼睛占屏比例（默认 0.78，近全屏）；`spread` 控制两眼间距；`glow=0` 关闭辉光可省性能；想换配色改 `eye-color` / `bg` 即可。该渲染器为本项目的原创实现，不引入新的第三方来源。
 
 ---
 
@@ -171,13 +206,14 @@ components/bot-avatar/
   api.js                          # 统一 API 与状态映射
   defs/oba-defs.js                # 16 个官方头像定义
   engines/
-    oba/                          # Open Bot Avatar 纯计算核心（tsc 编译产物）
-    bloub/                        # bloub 纯函数引擎（tsc 编译产物）
+    oba.js                        # Open Bot Avatar 纯计算核心（tsc 编译打包）
+    bloub.js                      # bloub 纯函数引擎（tsc 编译打包）
   renderers/
     svgpath.js                    # SVG path → Canvas 2D 命令
     canvas2d.js                   # 矩阵/渐变/圆角等工具
     oba.js                        # oba 帧绘制
     bloub.js                      # bloub 帧绘制（mask 的 clip 等效实现）
+    cyber.js                      # 赛博眼：黑底反色 + 放大眼睛 + 发光
 ```
 
 ## 已知限制

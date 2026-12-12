@@ -26,15 +26,23 @@
 .grid {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   gap: 20rpx;
 }
 .card {
-  flex: 1;
+  flex: 1 1 42%;
+  min-width: 42%;
   background: #fff;
   border-radius: 24rpx;
   padding: 24rpx 20rpx;
   box-shadow: 0 4rpx 24rpx rgba(0,0,0,.04);
 }
+.card-cyber {
+  flex-basis: 100%;
+  min-width: 100%;
+}
+.card-cyber .card-title { color: #00c8d8; }
+.card-cyber .tag { color: #00a8b8; background: #e0fbfd; }
 .card-head {
   display: flex;
   align-items: center;
@@ -56,6 +64,11 @@
   height: 300rpx;
   background: #fafafa;
   border-radius: 20rpx;
+}
+.stage-cyber {
+  height: 340rpx;
+  background: #05070a;
+  overflow: hidden;
 }
 .hint {
   font-size: 20rpx;
